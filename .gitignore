@@ -1,0 +1,12 @@
+# Only the files listed here belong in the repository.
+/*
+!/.gitignore
+!/README.md
+!/build.sh
+!/Sources/
+!/Tests/
+!/Resources/
+!/docs/
+.DS_Store
+/docs/*
+!/docs/buttons.jpg
