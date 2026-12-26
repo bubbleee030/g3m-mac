@@ -270,7 +270,7 @@ import IOKit.hid
     }
     func resetProfile() { edit { $0 = $0.applying(ProfileCodec.factory) } }
     func importProfile(_ url: URL) {
-        report { addProfile(named: url.deletingPathExtension().lastPathComponent, contents: ButtonActions.convertWindowsMedia(try ProfileCodec.decode(Data(contentsOf: url)))) }
+        report { addProfile(named: url.deletingPathExtension().lastPathComponent, contents: ButtonActions.convertWindowsMedia(try ProfileCodec.decodeImport(Data(contentsOf: url)))) }
     }
     func exportProfile(to url: URL) { report { try ProfileCodec.encode(state).write(to: url, options: .atomic) } }
     private func uniqueName(_ name: String) -> String {

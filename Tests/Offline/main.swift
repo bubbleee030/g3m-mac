@@ -23,6 +23,10 @@ let macro = MacroFile(title: "測試 A", events: [.init(type: 1, down: true, del
 try s.setMacro(4, macro)
 let back = try ProfileCodec.decode(ProfileCodec.encode(s))
 check("profile round trip", back == s)
+var hidden = s
+hidden.setShortcut(5, ShortcutRecord.events(for: [.init(type: 1, value: 6)]))
+try hidden.setMacro(8, macro)
+check("import drops hidden slots, keeps the 5 buttons", try ProfileCodec.decode(ProfileCodec.encode(hidden)) == hidden && ProfileCodec.decodeImport(ProfileCodec.encode(hidden)) == s)
 check("mac file round trip", try MacroFile.decode(macro.encoded()) == macro)
 check("macro record round trip", MacroFile.fromDevice(try macro.deviceRecord(), playType: 254) == macro)
 let w = try s.writes(from: f)

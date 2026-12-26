@@ -1,5 +1,7 @@
 # G3M for Mac
 
+English | [繁體中文](README.zh-TW.md)
+
 A native macOS app for changing the settings of the HECATE G3M Pro mouse (upgraded edition), which only has an official app for Windows.
 
 ![The Buttons page](docs/buttons.jpg)
@@ -57,3 +59,8 @@ swiftc -swift-version 5 Tests/Offline/main.swift Sources/Core/*.swift -o outputs
 - Factory reset is included but has not been tested.
 - Firmware updates and receiver pairing are not included.
 - Windows media key codes do nothing on a Mac, so the app sends media keys another way and converts them when you import a Windows profile.
+- Importing a profile resets button slots the app does not show. Check the macros in a profile you got from someone else before using it.
+
+## License
+
+[MIT](LICENSE)

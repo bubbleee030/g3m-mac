@@ -2,6 +2,8 @@
 /*
 !/.gitignore
 !/README.md
+!/README.zh-TW.md
+!/LICENSE
 !/build.sh
 !/Sources/
 !/Tests/

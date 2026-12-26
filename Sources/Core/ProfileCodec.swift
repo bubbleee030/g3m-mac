@@ -41,6 +41,18 @@ enum ProfileCodec {
         return try JSONSerialization.data(withJSONObject: root, options: [.sortedKeys, .prettyPrinted])
     }
 
+    /// For files from outside the app. The format has 16 slots but only 5 buttons are shown,
+    /// so the other slots go back to factory: they could hold a shortcut or macro nobody sees.
+    static func decodeImport(_ data: Data) throws -> MouseState {
+        var s = try decode(data)
+        for i in MouseState.buttonCount..<16 {
+            s.setBinding(i, factory.binding(i))
+            s.shortcuts[i] = nil
+            s.macros[i] = nil
+        }
+        return s
+    }
+
     static func decode(_ data: Data) throws -> MouseState {
         let bad = G3MError.message(L("This is not a valid G3M Pro profile.", "這不是有效的 G3M Pro 設定檔。"))
         guard data.count <= 4_194_304, let root = try? JSONSerialization.jsonObject(with: data.droppingBOM) as? Object else { throw bad }
