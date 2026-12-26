@@ -26,6 +26,21 @@ This is an unofficial project. It is not made or endorsed by HECATE or Edifier.
 | 2.4 GHz receiver | Yes |
 | Bluetooth | Not directly. The mouse has no settings channel over Bluetooth, so the app keeps your changes and sends them the next time the mouse is on 2.4 GHz or USB. |
 
+## Install
+
+You need an Apple silicon Mac (M1 or later) with macOS 15 or later.
+
+1. Download `G3M-for-Mac.zip` from the [latest release](https://github.com/bubbleee030/g3m-mac/releases/latest) and double-click it to unzip.
+2. Drag **G3M for Mac** into your **Applications** folder.
+3. Open it. macOS says it can't verify the app, because it isn't notarized by Apple. Click **Done**.
+4. Go to **System Settings > Privacy & Security**, scroll down to the message about G3M for Mac, click **Open Anyway**, and confirm.
+5. In **System Settings > Privacy & Security > Input Monitoring**, turn on **G3M for Mac**. macOS requires this before an app can talk to a mouse.
+6. Quit the app and open it again, with the mouse connected by USB cable or the 2.4 GHz receiver.
+
+Only do step 4 if you trust this project. You can also read the code and build the app yourself, as described below.
+
+**Updating:** quit the app and replace it in Applications. If the new version can't see your mouse, select G3M for Mac in the Input Monitoring list, remove it with the **−** button, then open the app and allow it again.
+
 ## Build
 
 You need an Apple silicon Mac with macOS 15 or later, and Xcode.

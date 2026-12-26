@@ -50,6 +50,12 @@ enum ProfileCodec {
             s.shortcuts[i] = nil
             s.macros[i] = nil
         }
+        // A button must run the shortcut or macro shown for it, not one stored under another button.
+        for i in 0..<MouseState.buttonCount {
+            let b = s.binding(i)
+            if b.type == ButtonBinding.Kind.shortcut { s.setBinding(i, .init(type: b.type, param1: 0, param2: 0)) } else { s.shortcuts[i] = nil }
+            if b.type == ButtonBinding.Kind.macro { s.setBinding(i, .init(type: b.type, param1: UInt8(i), param2: b.param2)) } else { s.macros[i] = nil }
+        }
         return s
     }
 

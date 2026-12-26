@@ -27,6 +27,12 @@ var hidden = s
 hidden.setShortcut(5, ShortcutRecord.events(for: [.init(type: 1, value: 6)]))
 try hidden.setMacro(8, macro)
 check("import drops hidden slots, keeps the 5 buttons", try ProfileCodec.decode(ProfileCodec.encode(hidden)) == hidden && ProfileCodec.decodeImport(ProfileCodec.encode(hidden)) == s)
+var crossed = s
+crossed.macros[2] = MacroFile(title: "other", events: macro.events, playType: 1)
+crossed.shortcuts[0] = s.shortcuts[3]
+crossed.setBinding(4, .init(type: ButtonBinding.Kind.macro, param1: 2, param2: 254))
+crossed.setBinding(3, .init(type: ButtonBinding.Kind.shortcut, param1: 1, param2: 1))
+check("import makes buttons run what is shown", try ProfileCodec.decodeImport(ProfileCodec.encode(crossed)) == s)
 check("mac file round trip", try MacroFile.decode(macro.encoded()) == macro)
 check("macro record round trip", MacroFile.fromDevice(try macro.deviceRecord(), playType: 254) == macro)
 let w = try s.writes(from: f)
